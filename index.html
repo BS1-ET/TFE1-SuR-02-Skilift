@@ -52,6 +52,7 @@ ol.leit em{color:var(--schule);font-style:normal;font-size:13px;font-weight:700;
 .sim{border:1px solid var(--linie);border-radius:12px;padding:14px}
 .sim .reihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 9px}
 .sim .reihe>span{min-width:76px;font-weight:700;font-size:14px}
+.sim .tr{flex-wrap:nowrap}.sim .tr>span{min-width:30px}.sim .tr small{flex:1 1 40px}
 .sim button{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--schule);background:#fff;color:var(--schule);border-radius:8px;padding:6px 12px;cursor:pointer}
 .sim button[aria-pressed=true]{background:var(--schule);color:#fff}
 .sim button:focus-visible{outline:3px solid #ffb300}
@@ -98,6 +99,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 28px 30px;font-size:13px;color:v
 <div class="tabs" id="tabs"></div>
 <main id="panel"></main>
 <footer>Betriebe, Personen und Anlagen sind frei erfunden. Bitte geben Sie in Tests nur Ihren Vornamen ein. Alle Ergebnisse bleiben in Ihrem Browser. Sie können genauso gut mit den Blättern auf Papier arbeiten. Erstellt für die Technikerschule an der Staatlichen Berufsschule I Bayreuth.</footer>
+<script src="assets/plan.js"></script>
 <script>
 const V='sur2', PDF=n=>'pdf/'+n+'.pdf', M='https://bs1-et.github.io/BS1-Methoden/#';
 function lies(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -119,9 +121,21 @@ const LS=[
   leit:[['Eingrenzen','Bis wohin kommt die Steuerspannung, und wo ist Schluss?'],['Erarbeiten','Wie zieht ein Schütz an, und was bedeuten die Zahlen an den Klemmen?'],['Auswählen','Welches der fünf Schütze passt, und woran scheitern die anderen?'],['Prüfen','Wie prüfen Sie ein Schütz, bevor es eingebaut wird?'],['Dokumentieren','Was passiert, wenn jemand den Anker festklemmt?']],
   mat:[['Infoblatt 2','130_SuR_Infoblatt2_27',''],['Arbeitsblatt 2','131_SuR_Arbeitsblatt2_27','ab'],['Hilfekarten','190_SuR_Hilfekarten_27','me'],['Punktmatrix','191_SuR_Punktmatrix_27','me']],methode:[['Teamarbeit','teamarbeit'],['Vortrag','vortrag'],['Feedback geben','feedback']],test:['Test 2','136_SuR_Test2_27'],sim:'schuetz',
   warn:'<b>Im Labor nur 24 V DC.</b> Kein Lastkreis, kein Motor. Umstecken nur bei ausgeschaltetem Netzteil, Aufbau vorher freigeben lassen.'},
- {nr:3,kurz:'Lüftung',ort:[760,140],titel:'Vom Tippbetrieb zur Selbsthaltung',ustd:3,prod:'geprüfter Steuerstromkreis'},
- {nr:4,kurz:'Förderband',ort:[400,150],titel:'Vorwärts und rückwärts',ustd:3,prod:'Stromlaufpläne und Prüfprotokoll'},
- {nr:5,kurz:'Garagentor',ort:[940,150],titel:'Das Tor der Raupengarage',ustd:0,prod:'Übergabe mit Anlagenmappe'}
+ {nr:3,kurz:'Lüftung',ort:[760,140],titel:'Der Lüfter soll weiterlaufen',ustd:3,fertig:true,prod:'geprüfter Steuerstromkreis und Antwort an die Kundin',phasen:['Verstehen','Nachschlagen','Planen','Aufbauen','Dokumentieren'],
+  frage:'Frau Brandl: „Der Lüfter in der Raupengarage läuft nur, solange jemand den Taster drückt. Unser Hausmeister würde ihn mit Klebeband festkleben.“',
+  leit:[['Verstehen','Warum fällt Q1 beim Loslassen ab?'],['Nachschlagen','Wie hält sich ein Schütz selbst? Suchen Sie die Schaltung im Fachbuch.'],['Planen','Wo liegen AUS-Taster und Haltekontakt?'],['Aufbauen','Vier Grundschaltungen: Welche gewinnt, wenn beide Taster gedrückt sind?'],['Dokumentieren','Warum sind Klebeband und NOT-AUS keine Lösung?']],
+  mat:[['Infoblatt 3','140_SuR_Infoblatt3_27',''],['Arbeitsblatt 3','141_SuR_Arbeitsblatt3_27','ab'],['Hilfekarten','190_SuR_Hilfekarten_27','me'],['Punktmatrix','191_SuR_Punktmatrix_27','me']],methode:[['Teamarbeit','teamarbeit'],['Feedback geben','feedback'],['Selbstreflexion','selbstreflexion']],test:['Test 3','146_SuR_Test3_27'],sim:'halten',
+  warn:'<b>Im Labor nur 24 V DC.</b> Kein Lastkreis, kein Motor. Umstecken nur bei ausgeschaltetem Netzteil.'},
+ {nr:4,kurz:'Förderband',ort:[400,150],titel:'Vorwärts, rückwärts, Knall',ustd:3,fertig:true,prod:'Stromlaufpläne und Prüfprotokoll',phasen:['Ursache finden','Stationen','Planen','Aufbauen','Dokumentieren'],
+  frage:'Frau Brandl: „Eine Aushilfe hat während der Fahrt auf rückwärts gedrückt. Es gab einen lauten Knall. Reicht es nicht, wenn wir den Leuten sagen, dass sie vorher AUS drücken sollen?“',
+  leit:[['Ursache finden','Welchen Weg hat der Kurzschlussstrom genommen?'],['Stationen','Drehrichtung, Verriegelung, Motorschutz: Was sagt das Fachbuch?'],['Planen','Wie sperrt eine Richtung die andere?'],['Aufbauen','Wie beweisen Sie, dass die Verriegelung in beide Richtungen wirkt?'],['Dokumentieren','Warum genügt eine Anweisung nicht?']],
+  mat:[['Infoblatt 4','150_SuR_Infoblatt4_27',''],['Arbeitsblatt 4','151_SuR_Arbeitsblatt4_27','ab'],['Hilfekarten','190_SuR_Hilfekarten_27','me'],['Punktmatrix','191_SuR_Punktmatrix_27','me']],methode:[['Teamarbeit','teamarbeit'],['Feedback geben','feedback'],['Selbstreflexion','selbstreflexion']],test:['Test 4','156_SuR_Test4_27'],sim:'wende',
+  warn:'<b>Nur Steuerstromkreis, 24 V DC.</b> F1 bleibt aus und trägt das Schild „Nicht einschalten“.'},
+ {nr:5,kurz:'Garagentor',ort:[940,150],titel:'Das Tor der Raupengarage',ustd:8,fertig:true,prod:'Übergabe mit vollständiger Anlagenmappe',phasen:['Planen','Aufbauen','Fehler suchen','Erweitern','Anschließen','Übergeben'],
+  frage:'Frau Brandl: „Das Tor soll per Taster auf- und zufahren, in den Endlagen stehen bleiben und warnen. Bitte übergeben Sie uns eine geprüfte Anlage mit vollständiger Mappe.“',
+  leit:[['Planen','Welcher Kontakt beendet welche Fahrt?'],['Aufbauen','Erfüllt der Aufbau jede Zeile der Funktionstabelle?'],['Fehler suchen','Welche eine Ursache erklärt alle Beobachtungen?'],['Erweitern','Was passiert, wenn das Tor auf ein Hindernis trifft?'],['Anschließen','Wer darf wann den Lastkreis einschalten?'],['Übergeben','Verstehen auch Aushilfen den Bedienhinweis?']],
+  mat:[['Infoblatt 5','160_SuR_Infoblatt5_27',''],['Arbeitsblatt 5: Aufbau','161_SuR_Arbeitsblatt5_27','ab'],['Arbeitsblatt 6: Fehlersuche','162_SuR_Arbeitsblatt6_27','ab'],['Arbeitsblatt 7: Übergabe','163_SuR_Arbeitsblatt7_27','ab'],['Hilfekarten','190_SuR_Hilfekarten_27','me'],['Punktmatrix','191_SuR_Punktmatrix_27','me']],methode:[['Teamarbeit','teamarbeit'],['Präsentation','praesentation'],['Selbstreflexion','selbstreflexion']],test:['Test 5','166_SuR_Test5_27'],sim:'tor',
+  warn:'<b>Lastkreis (400 V) nur mit der Lehrkraft.</b> F1 schaltet ausschließlich die Lehrkraft. Am eingeschalteten Lastkreis wird nicht gemessen und nicht umgesteckt.'}
 ];
 const N=LS.length-1;
 function erg(id){try{return JSON.parse(lies(V+'-test-'+id)||'null')}catch(e){return null}}
@@ -150,7 +164,7 @@ function panel(){
  <div class="sp"><div><h3>${l.nr?'Leitfragen':'So starten Sie'}</h3><ol class="leit">${l.leit.map(([p,t])=>`<li><em>${p}</em>${t}</li>`).join('')}</ol>
  <h3>Material</h3><div class="mat">${l.mat.map(pdf).join('')}${(l.methode||[]).map(([t,a])=>`<a class="me" href="${M}${a}" target="_blank" rel="noopener"><b>Methode</b>${t}</a>`).join('')}${test(l.test,l.nr)}</div>
  ${l.warn?`<div class="warn">${l.warn}</div>`:''}${l.bild?'<img class="pult" src="assets/pult.svg" alt="Bedienpult mit vier Bedienelementen ohne lesbare Beschriftung: 1 roter Pilztaster auf gelbem Grund, 2 roter Taster, 3 und 4 grüne Taster. Daneben 5, ein Endtaster mit Rolle am Bandausstieg.">':''}</div><div id="sim"></div></div>
- <p class="hinweis">${l.nr?`Zum Üben: <a href="https://bs1-et.github.io/TFE1-SuR-Skilift-Steuerung/">Lern-App Skilift-Steuerung</a>, Thema 0${l.nr}. Danach: Punktmatrix ausfüllen. Den Test können Sie beliebig oft wiederholen. Ab 80 % ist er bestanden, und der nächste Auftrag wird frei.`:'Auftrag 1 ist offen. Die weiteren Aufträge werden nach bestandenem Test frei.'}</p>`;
+ <p class="hinweis">${l.nr?`Zum Üben: <a href="https://bs1-et.github.io/TFE1-SuR-Skilift-Steuerung/">Lern-App Skilift-Steuerung</a>, Thema 0${l.nr}. Danach: Punktmatrix ausfüllen. Den Test können Sie beliebig oft wiederholen. Ab 80 % ist er bestanden${l.nr<N?', und der nächste Auftrag wird frei':''}.`:'Auftrag 1 ist offen. Die weiteren Aufträge werden nach bestandenem Test frei.'}</p>`;
  SIM[l.sim](document.getElementById('sim'));
 }
 const B=(g,v,t)=>`<button type="button" data-g="${g}" data-v="${v}">${t}</button>`;
@@ -170,6 +184,7 @@ function bild(art,bet,ganz,raetsel){
  g+=`<path d="M${x+6} 20H300Q312 20 312 40V52M${x+6} 176H300Q312 176 312 160V150" fill="none" stroke="#c62828" stroke-width="3"/><rect x="256" y="52" width="112" height="98" rx="12" fill="#fdd835" stroke="${F}" stroke-width="3"/><rect x="268" y="64" width="88" height="38" rx="4" fill="#dfe8d8" stroke="${F}"/>`+Tx(312,90,d?'0,2 Ω':'OL','middle',F,20)+Tx(312,130,d?'🔊 piept':'still','middle',d?'#1b5e20':F);
  return `<svg viewBox="0 0 400 196" role="img" aria-label="Kontakt ${bet?'betätigt':'unbetätigt'}, Messgerät ${d?'zeigt Durchgang':'zeigt keinen Durchgang'}">${g}</svg>`;
 }
+const abA2=(p,n)=>{const c=p.el.find(x=>x.t==='Q'&&x.n===n);c.def='A2';p.wi.forEach(w=>w.forEach(q=>{if(q[0]===c.x&&q[1]===c.y+50)q[1]++}))};
 const SIM={
  kontakt(s){
   let Z={m:'lern',k:'NC',b:'0',l:'ganz'},R=null,wahl=null;
@@ -220,6 +235,19 @@ const SIM={
    s.querySelectorAll('button[data-w]').forEach(x=>x.onclick=()=>{wahl=x.dataset.w;zeig()});
    const n=s.querySelector('[data-neu]');if(n)n.onclick=()=>{neu();zeig()};
   };zeig()},
+ halten(s){const K=(p,n,t)=>p.el.find(x=>x.n===n&&x.t===t);
+  steuerSim(s,{titel:'Schaltungs-Simulator Lüfter',start:'tipp',plaene:{tipp:['Tippbetrieb','tipp'],aus:['Selbsthaltung mit AUS','aus'],ohne:['ohne AUS-Taster','ohne'],ein:['Vorrang EIN','ein']},
+   tasten:[['S2','EIN','tip'],['S1','AUS','tip'],['S0','NOT-AUS','rast']],
+   meldung:q=>q.has('Q1')?['gut','Der Lüfter läuft.','Q1 ist angezogen.']:['','Der Lüfter steht.','Q1 ist abgefallen.'],
+   such:{plan:'aus',fehler:{halt:['Leitung an Q1:14 lose',p=>{K(p,'Q1','NO').def='offen'},'Q1 zieht an, hält sich aber nicht: Der Haltekontakt ist unterbrochen.'],nc:['Haltekontakt 21–22 statt 13–14',p=>{Object.assign(K(p,'Q1','NO'),{t:'NC'})},'Q1 zieht sofort an und unterbricht sich dabei selbst: Es rattert.'],s1:['S1 am Schließer 3–4',p=>{K(p,'S1','NC').t='NO'},'Hinter S1 fehlen in Ruhe die 24 V. Nur bei gedrücktem S1 geht der Weg weiter.'],s2:['S2 am Öffner 1–2',p=>{K(p,'S2','NO').t='NC'},'Der Lüfter läuft von allein an, ohne dass jemand EIN drückt.'],a2:['Leitung von A2 nach 0 V lose',p=>abA2(p,'Q1'),'Bei gedrücktem S2 liegen an A1 und A2 je 24 V: Es fließt kein Strom.']}}})},
+ wende(s){steuerSim(s,{titel:'Schaltungs-Simulator Förderband',start:'ohne',plaene:{ohne:['alte Schaltung','w_ohne'],schuetz:['mit Schützverriegelung','w_schuetz'],direkt:['direkt umschaltbar','w_direkt']},
+   tasten:[['S2','EIN vorwärts','tip'],['S3','EIN rückwärts','tip'],['S1','AUS','tip'],['S0','NOT-AUS','rast'],['B1','Klappe','rast'],['B0','Motorschutz','rast']],
+   meldung:q=>q.has('Q1')&&q.has('Q2')?['schlecht','Kurzschluss zwischen L1 und L3!','Beide Schütze sind angezogen. F1 löst aus, die Hauptkontakte können verschweißen.']:q.has('Q1')?['gut','Das Band fährt vorwärts ▶','Q1 ist angezogen.']:q.has('Q2')?['gut','◀ Das Band fährt rückwärts','Q2 ist angezogen.']:['','Das Band steht.','Beide Schütze sind abgefallen.']})},
+ tor(s){const K=(p,n,t,i=0)=>p.el.filter(x=>x.n===n&&x.t===t)[i];
+  steuerSim(s,{titel:'Tor-Simulator',tor:1,plaene:{tor:['Grundschaltung','tor'],tor3:['mit Sicherheitsleiste B3','tor3']},
+   tasten:[['S2','Tor auf','tip'],['S3','Tor zu','tip'],['S1','AUS','tip'],['B3','Hindernis','rast'],['S0','NOT-AUS','rast'],['B0','Motorschutz','rast']],
+   meldung:(q,Z)=>q.has('Q1')&&q.has('Q2')?['schlecht','Beide Schütze sind angezogen!','Im Labor mit 24 V passiert nichts. Mit Lastkreis wäre das ein Kurzschluss zwischen L1 und L3.']:q.has('Q1')?['gut','Das Tor öffnet.','Q1 ist angezogen.']:q.has('Q2')?['gut','Das Tor schließt.','Q2 ist angezogen.']:['',Z.pos>=100?'Das Tor ist offen.':Z.pos<=0?'Das Tor ist zu.':'Das Tor steht.','Beide Schütze sind abgefallen.'],
+   such:{plan:'tor_such',fehler:{halt:['Leitung an Q1:14 lose',p=>{K(p,'Q1','NO').def='offen'},'Das Tor öffnet nur, solange S2 gedrückt ist. „Zu“ funktioniert normal.'],b0:['B0: 97–98 statt 95–96',p=>{K(p,'B0','NC').t='NO'},'Beide Richtungen fallen aus, hinter B0 liegen 0 V. Der Schließer 97–98 ist in Ruhe offen.'],a2:['Leitung von A2 (Q2) nach 0 V lose',p=>abA2(p,'Q2'),'„Zu“ geht nicht. Bei gedrücktem S3 liegen an A2 von Q2 noch 24 V.'],b1:['B1: Schließer statt Öffner',p=>{K(p,'B1','NC').t='NO'},'„Auf“ startet nicht: Vor B1 liegen 24 V, dahinter 0 V, obwohl das Tor nicht offen ist.'],lampe:['Leitung an Q2:44 lose',p=>{K(p,'Q2','NO',1).def='offen'},'Die Leuchte P1 leuchtet nur beim Öffnen.'],verr:['Verriegelung überbrückt',p=>{p.el.filter(x=>x.a==='21').forEach(x=>x.def='zu')},'Beide Schütze lassen sich gleichzeitig einschalten. Das ist der gefährlichste Fehler, denn im Alltag bemerkt ihn niemand.']}}})},
  mappe(s){const T=['Bauteilsteckbrief des Pults und Kundenmail (LS 1)','Prüfprotokoll Schütz und Kundenmail (LS 2)','Geprüfter Steuerstromkreis der Lüftung (LS 3)','Stromlaufpläne und Prüfprotokoll Förderband (LS 4)','Übergabe Garagentor (LS 5)','Punktmatrix ausgefüllt'];let h=[];try{h=JSON.parse(lies(V+'-mappe')||'[]')}catch(e){}if(!Array.isArray(h))h=[];
   s.innerHTML=`<h3>Ihre Anlagenmappe: Was ist schon drin?</h3><div class="sim">${T.map((t,i)=>`<label class="c"><input type="checkbox" value="${i}" ${h.includes(i)?'checked':''}><span>${t}</span></label>`).join('')}<div class="anz" aria-live="polite"></div></div>`;
   const akt=()=>{h=[...s.querySelectorAll('input:checked')].map(x=>+x.value);setze(V+'-mappe',JSON.stringify(h));const A=s.querySelector('.anz'),v=h.length===T.length;A.className='anz '+(v?'gut':'');A.textContent=v?'Vollständig. Die Mappe ist bereit für die Übergabe.':h.length+' von '+T.length+' Teilen abgelegt.'};
